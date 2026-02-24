@@ -46,7 +46,7 @@ class MapProvider extends ChangeNotifier {
 
   //loading bike icon route
   Future<void> _loadBikeIcon() async {
-    const int targetWidth = 200; //
+    const int targetWidth = 80; //
 
     final ByteData data = await rootBundle.load("assets/png/bike.png");
 
@@ -186,7 +186,7 @@ class MapProvider extends ChangeNotifier {
     await createRoute(destination);
   }
 
-  //calcute bearing
+  //calcute bearing - used for rotaion of bike when the orientaion changes
   double _calculateBearing(LatLng start, LatLng end) {
     final double lat1 = start.latitude * pi / 180;
     final double lon1 = start.longitude * pi / 180;
